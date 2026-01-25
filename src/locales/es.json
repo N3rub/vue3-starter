@@ -1,0 +1,55 @@
+{
+  "_language_name": "Español",
+  "common": {
+    "actions": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "create": "Crear",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "confirm": "Confirmar",
+      "close": "Cerrar",
+      "change_language": "Cambiar idioma"
+    },
+    "messages": {
+      "loading": "Cargando...",
+      "no_results": "No se encontraron resultados.",
+      "are_you_sure": "¿Estás seguro?",
+      "delete_confirmation": "Esta acción no se puede deshacer. ¿Estás seguro de que quieres eliminar este elemento?"
+    },
+    "labels": {
+      "name": "Nombre",
+      "type": "Tipo",
+      "code": "Código",
+      "description": "Descripción",
+    }
+  },
+  "zod": {
+    "invalid_type": "El tipo de dato es inválido",
+    "invalid_string": {
+      "email": "El formato del correo electrónico es inválido",
+      "url": "El formato de la URL es inválido",
+      "uuid": "El formato del UUID es inválido",
+      "datetime": "El formato de fecha y hora es inválido"
+    },
+    "invalid_number": {
+      "int": "Debe ser un número entero",
+      "gt": "Debe ser mayor que {minimum}",
+      "gte": "Debe ser mayor o igual que {minimum}",
+      "lt": "Debe ser menor que {maximum}",
+      "lte": "Debe ser menor o igual que {maximum}"
+    },
+    "too_small": {
+      "string": "Debe contener al menos {minimum} caracter(es)",
+      "number": "Debe ser al menos {minimum}"
+    },
+    "too_big": {
+      "string": "No puede contener más de {maximum} caracter(es)",
+      "number": "No puede ser mayor que {maximum}"
+    },
+    "custom": {
+      "required": "Este campo es requerido",
+      "password_mismatch": "Las contraseñas no coinciden"
+    }
+  }
+}

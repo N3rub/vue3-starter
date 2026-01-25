@@ -1,0 +1,55 @@
+{
+  "_language_name": "English",
+  "common": {
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirm": "Confirm",
+      "close": "Close",
+      "change_language": "Change language"
+    },
+    "messages": {
+      "loading": "Loading...",
+      "no_results": "No results found.",
+      "are_you_sure": "Are you sure?",
+      "delete_confirmation": "This action cannot be undone. Are you sure you want to delete this item?"
+    },
+    "labels": {
+      "name": "Name",
+      "type": "Type",
+      "code": "Code",
+      "description": "Description",
+    }
+  },
+  "zod": {
+    "invalid_type": "Invalid data type",
+    "invalid_string": {
+      "email": "Invalid email format",
+      "url": "Invalid URL format",
+      "uuid": "Invalid UUID format",
+      "datetime": "Invalid date and time format"
+    },
+    "invalid_number": {
+      "int": "Must be an integer",
+      "gt": "Must be greater than {minimum}",
+      "gte": "Must be greater than or equal to {minimum}",
+      "lt": "Must be less than {maximum}",
+      "lte": "Must be less than or equal to {maximum}"
+    },
+    "too_small": {
+      "string": "Must contain at least {minimum} character(s)",
+      "number": "Must be at least {minimum}"
+    },
+    "too_big": {
+      "string": "Cannot contain more than {maximum} character(s)",
+      "number": "Cannot be greater than {maximum}"
+    },
+    "custom": {
+      "required": "This field is required",
+      "password_mismatch": "Passwords do not match"
+    }
+  }
+}
