@@ -63,12 +63,23 @@ export const useApi = createFetch({
 export function fetchApi(url: string, options: RequestInit = {}) {
   const fullUrl = `${API_BASE_URL}${url}`;
 
+  // 2. Obtener el token desde el store de Pinia
+  const userStore = useUserStore();
+  const token = userStore.token; // Asumiendo que tendrás una propiedad 'token' en tu store
+
+  const authHeaders: Record<string, string> = {};
+  if (token) {
+    // 3. Si hay token, preparo la cabecera de autorización
+    authHeaders['Authorization'] = `Bearer ${token}`;
+  }
+
   const finalOptions: RequestInit = {
     ...options,
     credentials: 'include' as RequestCredentials,
     headers: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
+      ...authHeaders, // 4. Añado la cabecera de autorización (si existe)
       ...options.headers,
     },
   };

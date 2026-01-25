@@ -4,11 +4,13 @@ import '@/assets/css/progress.css';
 
 import AUTH_ROUTES from '@/modules/auth/router';
 import APP_ROUTES from "@/modules/app/router";
+import LANDING_ROUTES from "@/modules/landing/router";
 import useAppStore from "@/shared/store/appStore.ts";
 
 const routes: RouteRecordRaw[] = [
   AUTH_ROUTES,
   APP_ROUTES,
+  LANDING_ROUTES,
   {
     path: '/:pathMatch(.*)*',
     name: '404',

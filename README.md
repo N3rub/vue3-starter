@@ -1,73 +1,94 @@
 # vue3-starter
 
-This template should help get you started developing with Vue 3 in Vite.
-
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
+This is a vue3 starter, developed with Vue 3, Vite, and TypeScript. The project is built with a focus on scalability, maintainability, and a high-quality developer experience.
 
 ## Project Setup
 
+First, install the dependencies using pnpm:
 ```sh
 pnpm install
 ```
 
-### Compile and Hot-Reload for Development
+### Environment Variables
+Create a `.env` file in the root of the project by copying the example file:
+```sh
+cp .env.example .env
+```
+Then, fill in the necessary environment variables, such as the API endpoint URL.
 
+### Development Server
+To start the development server with hot-reload:
 ```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
+### Build for Production
+To type-check, compile, and minify the project for production:
 ```sh
 pnpm build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+---
 
+## Project Architecture
+
+This project follows a modular, scalable architecture inspired by Clean Architecture and Domain-Driven Design principles, adapted for the frontend.
+
+The `src` directory is organized as follows:
+
+- **`src/modules`**: This is the core of the application's business logic. Each subdirectory represents a **business domain** (e.g., `auth`, `users`, `reports`). This high-level grouping keeps related business logic together.
+    - **`features` (inside a module)**: For further scalability, each module can contain a `features` directory. A "feature" is a specific **user-facing use case** (e.g., `edit-profile-form`). This pattern ensures that features are self-contained and easy to maintain or remove.
+
+- **`src/shared`**: Contains all the reusable code that is not specific to any single business domain. This directory is crucial for avoiding code duplication and maintaining consistency.
+    - **`components`**: Reusable, generic UI components (e.g., `Button`, `Input`, `Card`).
+    - **`composables`**: Reusable Vue Composables (hooks) for stateful logic (e.g., `useFetch`, `useBreakpoints`).
+    - **`lib`**: Utility functions, API clients, and other low-level libraries (e.g., `api.ts`, `utils.ts`).
+    - **`service`**: Services that encapsulate business logic or API communication (e.g., `authService.ts`).
+    - **`store`**: Global state management stores using Pinia.
+    - **`layout`**: Application layout components (e.g., `SidebarLayout`, `AuthLayout`).
+
+- **`src/router.ts`**: The main entry point for Vue Router, which aggregates modular routers from each business domain in `src/modules`.
+
+- **`src/pages`**: Contains global, high-level pages like `404.vue`.
+
+---
+
+## Tech Stack & Tooling
+
+- **Framework**: [Vue 3](https://vuejs.org/)
+- **Build Tool**: [Vite](https://vitejs.dev/) (with [Rolldown](https://rolldown.rs/))
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Routing**: [Vue Router](https://router.vuejs.org/)
+- **State Management**: [Pinia](https://pinia.vuejs.org/)
+- **UI**: [Tailwind CSS](https://tailwindcss.com/) with a custom component system using `class-variance-authority`.
+- **Form Validation**: [VeeValidate](https://vee-validate.logaretm.com/v4/) & [Zod](https://zod.dev/)
+- **Testing**:
+    - Unit/Component: [Vitest](https://vitest.dev/)
+    - E2E: [Playwright](https://playwright.dev/)
+- **Linting & Formatting**: ESLint, Prettier, Oxc.
+
+### Running Tests
+
+To run unit tests:
 ```sh
 pnpm test:unit
 ```
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
-
+To run end-to-end tests:
 ```sh
 # Install browsers for the first run
 npx playwright install
 
-# When testing on CI, must build the project first
+# Build the project first
 pnpm build
 
-# Runs the end-to-end tests
+# Run all e2e tests
 pnpm test:e2e
-# Runs the tests only on Chromium
-pnpm test:e2e --project=chromium
-# Runs the tests of a specific file
-pnpm test:e2e tests/example.spec.ts
-# Runs the tests in debug mode
-pnpm test:e2e --debug
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### Linting
 
+To lint and format the codebase:
 ```sh
 pnpm lint
 ```

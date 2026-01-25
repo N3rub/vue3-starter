@@ -1,26 +1,42 @@
-import { ref, computed } from 'vue'
-import { defineStore } from 'pinia'
+import { ref, computed } from 'vue';
+import { defineStore } from 'pinia';
+import { useStorage } from '@vueuse/core';
 
-import { type User } from '@/types/user'
-
-const getMockUser = (): User => ({
-  id: 1,
-  name: "shadcn",
-  email: "m@example.com",
-  avatar: "/favicon.ico",
-})
+import type { User } from '@/modules/auth/types/user';
 
 export const useUserStore = defineStore('user', () => {
+  // State
   const user = ref<User | null>(null);
-  const isLoggedIn = computed(() => !!user.value);
+  const token = useStorage<string | null>('authToken', null); // Persists in localStorage
 
-  const setUser = (userData: User | null) => {
+  // Getters
+  const isLoggedIn = computed(() => !!token.value && !!user.value);
+
+  // Actions
+  function setUser(userData: User | null) {
     user.value = userData;
-  };
+  }
 
-  const clearUser = () => {
+  function setToken(newToken: string | null) {
+    token.value = newToken;
+  }
+
+  function clearUser() {
     user.value = null;
-  };
+    token.value = null;
+  }
 
-  return { user, isLoggedIn, setUser, clearUser };
+  return {
+    // State
+    user,
+    token,
+
+    // Getters
+    isLoggedIn,
+
+    // Actions
+    setUser,
+    setToken,
+    clearUser,
+  };
 });

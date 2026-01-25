@@ -2,7 +2,7 @@ import {createApp, markRaw} from 'vue'
 import {createPinia} from 'pinia'
 
 import App from '@/App.vue'
-import router from '@/router'
+import router from '@/router.ts'
 
 const app = createApp(App)
 
@@ -12,7 +12,7 @@ pinia.use(({store}) => {
   store.router = markRaw(router);
 })
 
-app.use(createPinia())
+app.use(pinia)
 app.use(router)
 
 router.isReady().then(() => app.mount('#app'));
